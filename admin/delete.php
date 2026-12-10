@@ -1,0 +1,1 @@
+<?php require dirname(__DIR__).'/includes/bootstrap.php';admin_only();if($_SERVER['REQUEST_METHOD']!=='POST')exit('Method not allowed');csrf_check();$id=(int)($_POST['id']??0);$pdo->prepare('DELETE FROM articles WHERE id=?')->execute([$id]);header('Location: dashboard.php');
